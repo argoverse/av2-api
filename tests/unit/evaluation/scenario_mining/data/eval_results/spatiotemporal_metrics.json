@@ -1,0 +1,12 @@
+{
+    "hota_temporal_class_avg": 0.3831658661365509,
+    "hota_track_class_avg": 0.4016636162996292,
+    "hota_temporal_by_class": {
+        "vehicle with a bicycle to its right": 0.3374537527561188,
+        "stopped car": 0.42887797951698303
+    },
+    "hota_track_by_class": {
+        "vehicle with a bicycle to its right": 0.36084413528442383,
+        "stopped car": 0.4424830973148346
+    }
+}
