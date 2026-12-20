@@ -628,8 +628,8 @@ def compute_objects_in_roi_mask(
         cuboid_list_vertices_m_city.reshape(-1, 3)[..., :2], RasterLayerType.ROI
     )
     is_within_roi = is_within_roi.reshape(-1, 8)
-    is_within_roi = cast(NDArrayBool, is_within_roi.any(axis=1))
-    return is_within_roi
+    is_any_vertex_within_roi: NDArrayBool = is_within_roi.any(axis=1)
+    return is_any_vertex_within_roi
 
 
 def compute_evaluated_dts_mask(

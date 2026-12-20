@@ -75,6 +75,7 @@ def load_argoverse_scenario_parquet(scenario_path: Path) -> ArgoverseScenario:
         tracks_df["start_timestamp"][0],
         tracks_df["end_timestamp"][0],
         num=tracks_df["num_timestamps"][0],
+        dtype=np.int64,
     )
 
     return ArgoverseScenario(

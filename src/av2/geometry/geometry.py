@@ -2,7 +2,7 @@
 
 """Geometric utilities for manipulation point clouds, rigid objects, and vector geometry."""
 
-from typing import Tuple, cast, Union
+from typing import Tuple, Union
 
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -246,8 +246,8 @@ def crop_points(
     ub_mask = np.less(points, upper_bound_exclusive)
 
     # Bound mask.
-    is_valid_points = np.logical_and(lb_mask, ub_mask).all(axis=-1)
-    return points[is_valid_points], cast(NDArrayBool, is_valid_points)
+    is_valid_points: NDArrayBool = np.logical_and(lb_mask, ub_mask).all(axis=-1)
+    return points[is_valid_points], is_valid_points
 
 
 def compute_interior_points_mask(

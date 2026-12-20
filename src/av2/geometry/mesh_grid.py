@@ -35,11 +35,5 @@ def get_mesh_grid_as_point_cloud(
     y = np.linspace(min_y, max_y, math.ceil(ny / downsample_factor) + 1)
     x_grid, y_grid = np.meshgrid(x, y)
 
-    x_grid = x_grid.flatten()
-    y_grid = y_grid.flatten()
-
-    x_grid = x_grid[:, np.newaxis]
-    y_grid = y_grid[:, np.newaxis]
-
-    pts: NDArrayFloat = np.hstack([x_grid, y_grid])
+    pts: NDArrayFloat = np.hstack([x_grid.reshape(-1, 1), y_grid.reshape(-1, 1)])
     return pts
