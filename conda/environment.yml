@@ -21,7 +21,7 @@ dependencies:
   - pyarrow
   - pyproj
   - rich
-  - rust
+  - rust<1.100  # polars-core 0.45 does not compile with Rust 1.100
   - scipy
   - pytorch
   - tqdm

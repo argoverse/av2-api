@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.99
         with:
           components: rustfmt
       - name: cargo fmt
@@ -25,9 +25,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.99
         with:
           components: clippy
+      # PyO3 0.22 supports Python up to 3.13; ubuntu-latest now ships 3.14.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - name: cargo clippy
         run: cargo clippy --tests --all-features -- -D warnings
 

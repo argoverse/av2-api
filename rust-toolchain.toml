@@ -1,0 +1,4 @@
+[toolchain]
+# polars-core 0.45 does not compile with Rust 1.100 (rust-lang/rust#148922).
+channel = "1.99"
+components = ["clippy", "rustfmt"]
