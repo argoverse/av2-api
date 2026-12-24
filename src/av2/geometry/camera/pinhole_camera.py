@@ -155,10 +155,10 @@ class PinholeCamera:
         """
         # convert cartesian to homogeneous coordinates.
         points_ego_hom = geometry_utils.cart_to_hom(points_ego)
-        points_cam = self.extrinsics @ points_ego_hom.T
+        points_cam: NDArrayFloat = self.extrinsics @ points_ego_hom.T
 
         # remove bottom row of all 1s.
-        uv = self.intrinsics.K @ points_cam[:3, :]
+        uv: NDArrayFloat = self.intrinsics.K @ points_cam[:3, :]
         uv = uv.T
         points_cam = points_cam.T
 

@@ -34,8 +34,7 @@ def compute_allowed_noise_per_point(points_cam: NDArrayFloat) -> NDArrayFloat:
     """
     dists_away: NDArrayFloat = np.linalg.norm(points_cam, axis=1)
 
-    max_dist_away = dists_away.max()
-    max_dist_away = max(max_dist_away, MIN_DISTANCE_AWAY_M)
+    max_dist_away = max(float(dists_away.max()), MIN_DISTANCE_AWAY_M)
 
     allowed_noise: NDArrayFloat = (dists_away / max_dist_away) * MAX_ALLOWED_NOISE_M
     return allowed_noise

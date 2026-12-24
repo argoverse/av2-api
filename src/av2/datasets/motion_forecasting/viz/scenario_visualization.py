@@ -195,8 +195,10 @@ def _plot_actor_tracks(
         # Plot polyline for focal agent location history
         track_color = _DEFAULT_ACTOR_COLOR
         if track.category == TrackCategory.FOCAL_TRACK:
-            x_min, x_max = actor_trajectory[:, 0].min(), actor_trajectory[:, 0].max()
-            y_min, y_max = actor_trajectory[:, 1].min(), actor_trajectory[:, 1].max()
+            x_min = float(actor_trajectory[:, 0].min())
+            x_max = float(actor_trajectory[:, 0].max())
+            y_min = float(actor_trajectory[:, 1].min())
+            y_max = float(actor_trajectory[:, 1].max())
             track_bounds = (x_min, x_max, y_min, y_max)
             track_color = _FOCAL_AGENT_COLOR
             _plot_polylines([actor_trajectory], color=track_color, line_width=2)

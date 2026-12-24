@@ -8,6 +8,7 @@ from functools import cached_property
 from typing import List, Optional, Tuple
 
 import pandas as pd
+import torch
 from upath import UPath
 from kornia.geometry.liegroup import Se3
 from torch.utils.data import Dataset
@@ -93,7 +94,13 @@ class SceneFlowDataloader(Dataset[Tuple[Sweep, Sweep, Se3, Optional[Flow]]]):
         if sweep.cuboids is not None:
             flow = Flow.from_sweep_pair((sweep, next_sweep))
 
-        ego_1_SE3_ego_0 = next_sweep.city_SE3_ego.inverse()._mul_se3(sweep.city_SE3_ego)
+        # The poses are data, not parameters. Compose them without autograd so the
+        # result holds leaf tensors; newer PyTorch refuses requires_grad_(False)
+        # on the non-leaf outputs that kornia's Parameter-backed quaternions give.
+        with torch.no_grad():
+            ego_1_SE3_ego_0 = next_sweep.city_SE3_ego.inverse()._mul_se3(
+                sweep.city_SE3_ego
+            )
         ego_1_SE3_ego_0.rotation._q.requires_grad_(False)
         ego_1_SE3_ego_0.translation.requires_grad_(False)
 
